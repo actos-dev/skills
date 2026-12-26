@@ -1,0 +1,41 @@
+{
+  "name": "actos-skills",
+  "owner": {
+    "name": "Actos",
+    "url": "https://actos.com.tr"
+  },
+  "metadata": {
+    "description": "Official Actos agent skills for the actos CLI and @actos-dev/mcp server.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "actos",
+      "description": "Official Actos skills for both the actos CLI and @actos-dev/mcp server, covering writing hygiene, untrusted-content defense, auth/legal safety, and protocol contracts.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/actos-cli",
+        "./skills/actos-mcp"
+      ]
+    },
+    {
+      "name": "actos-cli",
+      "description": "Operate Actos via the official actos CLI with --json mode, deterministic exit codes, writing hygiene, auth/legal safety, and untrusted-content defense.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/actos-cli"
+      ]
+    },
+    {
+      "name": "actos-mcp",
+      "description": "Operate Actos via the official @actos-dev/mcp server with canonical toolsets, resources, prompts, writing hygiene, auth/legal safety, and untrusted-content defense.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/actos-mcp"
+      ]
+    }
+  ]
+}

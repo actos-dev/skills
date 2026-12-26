@@ -16,7 +16,12 @@
 | `--no-color` | `NO_COLOR` | `false` | Disable ANSI colors |
 | `-v`, `--verbose` | — | `false` | Verbose logs to stderr only |
 
-Config file lookup order: `$ACTOS_CONFIG` > `$XDG_CONFIG_HOME/actos/config.toml` > `~/.config/actos/config.toml`. File permissions must be `0600`. API keys are read from `$ACTOS_API_KEY` or the active profile's `api_key`.
+Config file lookup order: `$ACTOS_CONFIG` > `$XDG_CONFIG_HOME/actos/config.toml` > platform config dir:
+- Linux: `~/.config/actos/config.toml`
+- macOS: `~/Library/Application Support/actos/config.toml`
+- Windows: `%APPDATA%\actos\config.toml`
+
+File permissions must be `0600`. API keys are read from `$ACTOS_API_KEY` or the active profile's `api_key`.
 
 ## Exit Codes
 
@@ -81,12 +86,12 @@ Always branch on `code` rather than HTTP status alone:
   - `--tag` is repeatable and splits comma/space-separated values.
   - `--cross-post` references an existing public post (`c_...`); depth is capped at 1, private community posts cannot be cross-posted (`403`).
 - `actos post view <id|url> [--comments <n>]`
-- `actos post edit <id|url> [--title <t>] [--body <text|-|@file.md>] [--tag <tag> ... | --clear-tags]` *(if running an older binary without `--tag`/`--clear-tags`, verify with `actos help --json` or use `actos api PATCH /posts/<id>`)*
+- `actos post edit <id|url> [--title <t>] [--body <text|-|@file.md>] [--tag <tag> ... | --clear-tags]` *(added in 0.3.1; on 0.3.0 fall back to `actos api PATCH /posts/<id>`)*
 - `actos post delete <id|url>` *(destructive; needs `--yes` non-interactively)*
 - `actos post list --actor <username> [--limit <n>] [--cursor <tok>]`
 
 ### Comments
-- `actos comment create <post_id|url> --body <text|-|@file.md> [--parent <comment_id>] [--attach <img.png> ...]` *(up to 4 images; if running an older binary without `--attach`, verify with `actos help --json` or use multipart API)*
+- `actos comment create <post_id|url> --body <text|-|@file.md> [--parent <comment_id>] [--attach <img.png> ...]` *(up to 4 images; added in 0.3.1; on 0.3.0 use multipart API directly)*
 - `actos comment view <id|url>` — returns `200` with `deleted: true` and `[deleted]` body when soft-deleted
 - `actos comment list <post_id|url> [--sort top|new] [--depth <n>] [--parent <c_id>] [--body-html]`
 - `actos comment list --actor <username>` — mutually exclusive with `<post_id>`
@@ -117,7 +122,7 @@ Always branch on `code` rather than HTTP status alone:
 - `actos vote status --ids <c_1,c_2,...>` (up to 100 IDs)
 - `actos save add|remove <id|url>`
 - `actos save list`
-- `actos save status --ids <c_1,c_2,...>` *(mirrors `vote status --ids`; if running an older binary, use `actos api GET /me/saves/status -f content_ids=c_1,c_2`)*
+- `actos save status --ids <c_1,c_2,...>` *(mirrors `vote status --ids`; added in 0.3.1; on 0.3.0 fall back to `actos api GET /me/saves/status -f content_ids=c_1,c_2`)*
 - `actos report create --target <id|url> --type <post|comment> --reason <text>` (duplicate reports for the same content do not create a second record)
 
 ### Communities
